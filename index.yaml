@@ -756,6 +756,28 @@ entries:
         - name: Chart Source
           url: https://github.com/Portkey-AI/helm
     apiVersion: v2
+    appVersion: 2.34.2
+    created: "2026-11-30T05:07:27.476125371Z"
+    description: Helm chart to deploy the Portkey AI Gateway application in a hybrid
+      cloud environment.
+    digest: 03449c0d0fa6b17e95381ff8f6ef33b6cf8fd4a178c161ac9f72406e5d6bb992
+    home: https://portkey.ai/
+    icon: https://avatars.githubusercontent.com/u/131141116?s=200&v=4
+    maintainers:
+    - email: ayush@portkey.ai
+      name: Ayush
+      url: https://github.com/ayush-portkey
+    name: gateway
+    type: application
+    urls:
+    - https://github.com/Portkey-AI/helm/releases/download/gateway-1.7.9/gateway-1.7.9.tgz
+    version: 1.7.9
+  - annotations:
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |-
+        - name: Chart Source
+          url: https://github.com/Portkey-AI/helm
+    apiVersion: v2
     appVersion: 2.29.0
     created: "2026-10-20T14:43:32.647282143Z"
     description: Helm chart to deploy the Portkey AI Gateway application in a hybrid
@@ -1542,4 +1564,4 @@ entries:
     urls:
     - https://github.com/Portkey-AI/helm/releases/download/gateway-1.0.3/gateway-1.0.3.tgz
     version: 1.0.3
-generated: "2026-11-30T05:04:57.211817999Z"
+generated: "2026-11-30T05:07:27.476346043Z"
