@@ -8,6 +8,31 @@ entries:
           url: https://github.com/Portkey-AI/helm
     apiVersion: v2
     appVersion: 1.32.1
+    created: "2026-11-30T05:04:57.210989547Z"
+    description: Helm chart to deploy the Portkey Full Stack application and all dependent
+      services.
+    digest: fc60ffa454e57a8541ca8c863d9a44a252f4902686ca6cc2cbf5ba1e11eb9ef4
+    home: https://portkey.ai/
+    icon: https://avatars.githubusercontent.com/u/131141116?s=200&v=4
+    maintainers:
+    - email: ayush@portkey.ai
+      name: Ayush
+      url: https://github.com/ayush-portkey
+    - email: sai.t@portkey.ai
+      name: Sai Krishna
+      url: https://github.com/sk-portkey
+    name: app
+    type: application
+    urls:
+    - https://github.com/Portkey-AI/helm/releases/download/app-1.7.9/app-1.7.9.tgz
+    version: 1.7.9
+  - annotations:
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |-
+        - name: Chart Source
+          url: https://github.com/Portkey-AI/helm
+    apiVersion: v2
+    appVersion: 1.32.1
     created: "2026-11-26T09:44:07.39291025Z"
     description: Helm chart to deploy the Portkey Full Stack application and all dependent
       services.
@@ -1517,4 +1542,4 @@ entries:
     urls:
     - https://github.com/Portkey-AI/helm/releases/download/gateway-1.0.3/gateway-1.0.3.tgz
     version: 1.0.3
-generated: "2026-11-26T09:44:07.393086372Z"
+generated: "2026-11-30T05:04:57.211817999Z"
