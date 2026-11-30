@@ -1,0 +1,14 @@
+charts/portkey-app/Chart.yaml
+  h_f05cfb07bca7d1 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "330e93fb66471b583f3173ce568d5500532e38af",
+  "prompts": {},
+  "humans": {
+    "h_f05cfb07bca7d1": {
+      "author": "sk-portkey <ssaikrishna@paloaltonetworks.com>"
+    }
+  }
+}
