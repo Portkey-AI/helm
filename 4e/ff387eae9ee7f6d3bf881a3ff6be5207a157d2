@@ -1,0 +1,21 @@
+charts/portkey-gateway/docs/Configuration.md
+  s_78636a3807c2fd::t_b3270af600d1c6 211-213
+charts/portkey-gateway/values.yaml
+  s_78636a3807c2fd::t_32f7e268b92a6f 158-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "4eff387eae9ee7f6d3bf881a3ff6be5207a157d2",
+  "prompts": {},
+  "sessions": {
+    "s_78636a3807c2fd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b4e496d-c986-4f59-86d8-599329307c4e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Sachin Choudhary <sachinchoudharyxyz9@gmail.com>"
+    }
+  }
+}
