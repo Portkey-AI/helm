@@ -1,0 +1,29 @@
+charts/portkey-app/config-samples/openshift.yaml
+  s_29edcb9efd9a76::t_5f06be9c0c3ac0 29
+charts/portkey-app/docs/configuration.md
+  s_29edcb9efd9a76::t_08b054a5d57549 38
+charts/portkey-app/docs/sample-config.yaml
+  s_29edcb9efd9a76::t_b7a984eeb4228e 11
+charts/portkey-app/docs/secret-manager-integration.md
+  s_29edcb9efd9a76::t_83eceb564a362b 386
+charts/portkey-app/templates/_helpers.tpl
+  s_29edcb9efd9a76::t_73c46ab48bcd15 224-225,230-231
+charts/portkey-app/values.yaml
+  s_29edcb9efd9a76::t_e253c366ffc4d0 84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "80c126d0d213d3a4abd3df863ec4492beea9e842",
+  "prompts": {},
+  "sessions": {
+    "s_29edcb9efd9a76": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fe8d7d11-31e2-436f-ae67-38a992adb831",
+        "model": "unknown"
+      },
+      "human_author": "sk-portkey <ssaikrishna@paloaltonetworks.com>"
+    }
+  }
+}
