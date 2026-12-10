@@ -35,7 +35,7 @@ config:
 ```
 -  Set the log store as s3
 - JWT Private Key is required for session management. The chart fails to render if `config.jwtPrivateKey` is empty and `config.existingSecretName` is not set, so set a strong secret (or provide it via `config.existingSecretName`).
-- Client auth is the shared secret the gateway and dataservice use to authenticate to the backend. The chart fails to render if `config.defaultGatewayClientAuth` is empty or set to the former built-in default `client_auth-PRIVATE_SEVICE`. Generate one with `openssl rand -hex 32`. With `config.existingSecretName`, the Secret must contain a `PORTKEY_CLIENT_AUTH` key.
+- Client auth is the shared secret the gateway and dataservice use to authenticate to the backend. The chart fails to render if `config.defaultGatewayClientAuth` is empty, longer than 50 characters, or set to the former built-in default `client_auth-PRIVATE_SEVICE`. Generate one with `openssl rand -hex 24`. With `config.existingSecretName`, the Secret must contain a `PORTKEY_CLIENT_AUTH` key.
 - If you are installing for the first time you should set noAuth.enabled true. This will allow you to access the application without any authentication, post which you should configure OAuth and switch it on.
 - Strongly recommended to use OAuth for authentication in production.
 

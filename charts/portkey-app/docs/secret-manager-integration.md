@@ -383,7 +383,7 @@ bedrockAssumed:
 | · `s3Assume.enabled: true`            | `logStore`, `logStoreAccessKey`, `logStoreSecretKey`, `logStoreRegion`, `logStoreGenerationsBucket`, `logStoreAwsRoleArn`, `logStoreExternalId` |
 | · `mongo.enabled: true`               | `logStore`, `mongoConnectionUrl`, `mongoDatabase`, `mongoGenerationsCollection`, `mongoHooksCollection`                                         |
 | · `azure.enabled: true`               | `logStore`, `azureAuthMode`, `azureManagedClientId`, `azureStorageAccount`, `azureStorageKey`, `azureStorageContainer`                          |
-| `config.existingSecretName`           | `PORTKEY_CLIENT_AUTH` (required; non-empty and not `client_auth-PRIVATE_SEVICE`)                                                               |
+| `config.existingSecretName`           | `PORTKEY_CLIENT_AUTH` (required; non-empty, at most 50 characters, not `client_auth-PRIVATE_SEVICE`)                                             |
 | `bedrockAssumed.existingSecretName`   | `bedrockAssumedAccessKey`, `bedrockAssumedSecretKey`, `bedrockAssumedRegion`                                                                   |
 
 The `logStore` key value encodes the backend type — one of `s3`, `s3_custom`,

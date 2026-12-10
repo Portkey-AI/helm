@@ -8,7 +8,7 @@ imagePullSecrets: [portkeyenterpriseregistrycredentials]
 
 config:
   jwtPrivateKey: ""   # Required: set a strong secret for signing frontend JWT tokens, or provide it via config.existingSecretName
-  defaultGatewayClientAuth: ""   # Required: strong random secret (e.g. `openssl rand -hex 32`), or provide PORTKEY_CLIENT_AUTH via config.existingSecretName
+  defaultGatewayClientAuth: ""   # Required: strong random secret (e.g. `openssl rand -hex 24`), or provide PORTKEY_CLIENT_AUTH via config.existingSecretName
   noAuth:
     enabled: false
 
