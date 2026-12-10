@@ -60,6 +60,8 @@ spec:
               value: {{ .Values.backend.containerPort | quote }}
             - name: PRIVATE_DEPLOYMENT
               value: "ON"
+            - name: PRIVATE_CLIENT_AUTH
+              {{- include "portkey.clientAuthValue" . | nindent 14 }}
             - name: SERVICE_NAME
               value: {{ include "portkey.fullname" . }}-{{ .Values.backend.name }}
             - name: POLYJUICE_FINETUNE_ENDPOINT

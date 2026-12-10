@@ -29,11 +29,13 @@ Ensure you replace `your_username` and `your_password` with your actual Docker r
 config:
   logStore: "s3"
   jwtPrivateKey: ""   # Required: set a strong secret, or provide it via config.existingSecretName
+  defaultGatewayClientAuth: ""   # Required: strong random secret, or provide PORTKEY_CLIENT_AUTH via config.existingSecretName
   noAuth:
     enabled: false
 ```
 -  Set the log store as s3
 - JWT Private Key is required for session management. The chart fails to render if `config.jwtPrivateKey` is empty and `config.existingSecretName` is not set, so set a strong secret (or provide it via `config.existingSecretName`).
+- Client auth is the shared secret the gateway and dataservice use to authenticate to the backend. The chart fails to render if `config.defaultGatewayClientAuth` is empty or set to the former built-in default `client_auth-PRIVATE_SEVICE`. Generate one with `openssl rand -hex 32`. With `config.existingSecretName`, the Secret must contain a `PORTKEY_CLIENT_AUTH` key.
 - If you are installing for the first time you should set noAuth.enabled true. This will allow you to access the application without any authentication, post which you should configure OAuth and switch it on.
 - Strongly recommended to use OAuth for authentication in production.
 

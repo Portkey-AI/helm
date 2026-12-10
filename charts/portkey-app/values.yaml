@@ -81,7 +81,7 @@ gatewayIngress:
 config:
   existingSecretName: ""
   defaultGatewayURL: ""
-  defaultGatewayClientAuth: ""
+  defaultGatewayClientAuth: ""                   # Required. Strong random secret shared by backend, gateway and dataservice (e.g. `openssl rand -hex 32`)
   jwtPrivateKey: ""                              # Set to a strong secret for the JWT private key used for signing the frontend JWT tokens
   controlPlaneURL: ""
   containerProtocol: "http"
