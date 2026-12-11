@@ -156,7 +156,7 @@ environment:
     MCP_PORT: "8788"
     MCP_GATEWAY_BASE_URL:
     # -- Optional. Log verbosity: trace, debug, info, warn, error or off (not case-sensitive).
-    # Leave unset to use each component's default. See docs/Configuration.md.
+    # Defaults to info when unset.
     LOG_LEVEL:
 
 serviceAccount:

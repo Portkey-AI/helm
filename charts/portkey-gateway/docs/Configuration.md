@@ -208,9 +208,7 @@ environment:
 | `environment.data.FINETUNES_AWS_ROLE_ARN` | string | `""` | AWS IAM role ARN for fine-tunes |
 | `environment.data.SERVER_MODE` | string | `""` | Server operation mode |
 | `environment.data.MCP_PORT` | string | `""` | MCP service port |
-| `environment.data.LOG_LEVEL` | string | unset | Optional log verbosity: `trace`, `debug`, `info`, `warn`, `error` or `off` (not case-sensitive). When unset, each component uses its own default (see the note below) |
-
-> **Log level**: `LOG_LEVEL` is read once at startup, so changing it needs a pod restart. One value controls the gateway's request-handling logger, the MCP gateway logger and the Rust components. When it is unset, the request-handling logger and the Rust components log at `info`, and the MCP gateway logs at `error` in production and `info` otherwise. Earlier gateway releases ignored `LOG_LEVEL` in the request-handling logger and kept the Rust components silent by default. An unrecognised value does not stop the gateway: it prints one warning at startup and falls back to the component's default (`error` for the MCP gateway).
+| `environment.data.LOG_LEVEL` | string | unset | Optional log verbosity: `trace`, `debug`, `info`, `warn`, `error` or `off` (not case-sensitive). Defaults to `info` |
 
 ### Service Account
 
