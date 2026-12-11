@@ -210,24 +210,21 @@ live in the chart-managed gateway Secret.
 {{- end }}
 {{- end }}
 
-{{/*
-The backend grants system-user access to holders of this secret, so the publicly
-known former default is rejected. lookup is empty under `helm template`; there the
-non-optional secretKeyRef fails the pod instead.
-*/}}
 {{- define "portkey.validateClientAuth" -}}
 {{- $publicDefault := "client_auth-PRIVATE_SEVICE" }}
 {{- if .Values.config.existingSecretName }}
 {{- $secret := lookup "v1" "Secret" .Release.Namespace .Values.config.existingSecretName }}
 {{- if $secret }}
-{{- $clientAuth := index ($secret.data | default dict) "PORTKEY_CLIENT_AUTH" | default "" | b64dec | trim }}
-{{- if or (not $clientAuth) (eq $clientAuth $publicDefault) (gt (len $clientAuth) 50) }}
+{{- $rawClientAuth := index ($secret.data | default dict) "PORTKEY_CLIENT_AUTH" | default "" | b64dec }}
+{{- $clientAuth := trim $rawClientAuth }}
+{{- if or (not $clientAuth) (eq $clientAuth $publicDefault) (gt (len $rawClientAuth) 50) }}
 {{- fail (printf "Secret %s must contain a non-empty PORTKEY_CLIENT_AUTH of at most 50 characters that is not the former built-in default. Generate a strong random value (e.g. `openssl rand -hex 24`)." .Values.config.existingSecretName) }}
 {{- end }}
 {{- end }}
 {{- else }}
-{{- $clientAuth := .Values.config.defaultGatewayClientAuth | default "" | toString | trim }}
-{{- if or (not $clientAuth) (eq $clientAuth $publicDefault) (gt (len $clientAuth) 50) }}
+{{- $rawClientAuth := .Values.config.defaultGatewayClientAuth | default "" | toString }}
+{{- $clientAuth := trim $rawClientAuth }}
+{{- if or (not $clientAuth) (eq $clientAuth $publicDefault) (gt (len $rawClientAuth) 50) }}
 {{- fail "config.defaultGatewayClientAuth must be set to a strong random value of at most 50 characters (e.g. `openssl rand -hex 24`) that is not the former built-in default, or provided as PORTKEY_CLIENT_AUTH via config.existingSecretName." }}
 {{- end }}
 {{- end }}

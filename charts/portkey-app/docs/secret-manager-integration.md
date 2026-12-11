@@ -135,6 +135,8 @@ spec:
         jmesPath:
           - path: jwtPrivateKey
             objectAlias: jwtPrivateKey
+          - path: PORTKEY_CLIENT_AUTH
+            objectAlias: PORTKEY_CLIENT_AUTH
           - path: oauthType
             objectAlias: oauthType
           - path: oauthIssuerUrl
@@ -237,6 +239,8 @@ spec:
       data:
         - objectName: jwtPrivateKey
           key: jwtPrivateKey
+        - objectName: PORTKEY_CLIENT_AUTH
+          key: PORTKEY_CLIENT_AUTH
         - objectName: oauthType
           key: oauthType
         - objectName: oauthIssuerUrl
@@ -390,6 +394,11 @@ The `logStore` key value encodes the backend type — one of `s3`, `s3_custom`,
 `s3_assume`, `mongo`, or `azure`. The two overrides are independent: you can
 use an existing Secret for one and let the chart manage the other.
 
+`PORTKEY_CLIENT_AUTH` is validated only when the Secret exists at `helm install` /
+`helm upgrade` time. Under `helm template` (e.g. Argo CD), or when the Secret is
+created or rotated later (e.g. synced by the CSI driver on first mount), Helm
+cannot read it, so you must ensure the value meets these rules yourself.
+
 ## Option B: Mount-only (read from files; no Kubernetes Secrets sync)
 Create a `SecretProviderClass` without `secretObjects` (files only):
 ```yaml
@@ -481,6 +490,7 @@ redis:
 
 config:
   existingSecretName: ""   # let the chart create the Secret with your literal/path values
+  defaultGatewayClientAuth: ""   # Required: strong random secret of at most 50 characters (e.g. `openssl rand -hex 24`)
   oauth:
     enabled: true
     oauthType: "/mnt/secrets/oauthType"
