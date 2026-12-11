@@ -210,21 +210,41 @@ live in the chart-managed gateway Secret.
 {{- end }}
 {{- end }}
 
-{{- define "portkey.gatewayClientAuth" -}}
-{{- .Values.config.defaultGatewayClientAuth | default "client_auth-PRIVATE_SEVICE" | quote }}
+{{- define "portkey.validateClientAuth" -}}
+{{- $publicDefault := "client_auth-PRIVATE_SEVICE" }}
+{{- if .Values.config.existingSecretName }}
+{{- $secret := lookup "v1" "Secret" .Release.Namespace .Values.config.existingSecretName }}
+{{- if $secret }}
+{{- $rawClientAuth := index ($secret.data | default dict) "PORTKEY_CLIENT_AUTH" | default "" | b64dec }}
+{{- $clientAuth := trim $rawClientAuth }}
+{{- if or (not $clientAuth) (eq $clientAuth $publicDefault) (gt (len $rawClientAuth) 50) }}
+{{- fail (printf "Secret %s must contain a non-empty PORTKEY_CLIENT_AUTH of at most 50 characters that is not the former built-in default. Generate a strong random value (e.g. `openssl rand -hex 24`)." .Values.config.existingSecretName) }}
+{{- end }}
+{{- end }}
+{{- else }}
+{{- $rawClientAuth := .Values.config.defaultGatewayClientAuth | default "" | toString }}
+{{- $clientAuth := trim $rawClientAuth }}
+{{- if or (not $clientAuth) (eq $clientAuth $publicDefault) (gt (len $rawClientAuth) 50) }}
+{{- fail "config.defaultGatewayClientAuth must be set to a strong random value of at most 50 characters (e.g. `openssl rand -hex 24`) that is not the former built-in default, or provided as PORTKEY_CLIENT_AUTH via config.existingSecretName." }}
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{- define "portkey.clientAuthValue" -}}
+{{- include "portkey.validateClientAuth" . -}}
+{{- if .Values.config.existingSecretName -}}
+valueFrom:
+  secretKeyRef:
+    name: {{ include "portkey.secretsName" . }}
+    key: PORTKEY_CLIENT_AUTH
+{{- else -}}
+value: {{ .Values.config.defaultGatewayClientAuth | quote }}
+{{- end }}
 {{- end }}
 
 {{- define "portkey.clientAuthEnv" -}}
 - name: PORTKEY_CLIENT_AUTH
-{{- if .Values.config.existingSecretName }}
-  valueFrom:
-    secretKeyRef:
-      name: {{ include "portkey.secretsName" . }}
-      key: PORTKEY_CLIENT_AUTH
-      optional: true
-{{- else }}
-  value: {{ include "portkey.gatewayClientAuth" . }}
-{{- end }}
+  {{- include "portkey.clientAuthValue" . | nindent 2 }}
 {{- end }}
 
 {{/*
