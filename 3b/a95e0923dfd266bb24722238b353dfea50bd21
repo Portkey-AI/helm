@@ -1,0 +1,24 @@
+charts/portkey-app/templates/_helpers.tpl
+  s_2dace6f6fd52db::t_33bd6c904e8525 218-220,225-227
+charts/portkey-app/docs/secret-manager-integration.md
+  s_2dace6f6fd52db::t_33bd6c904e8525 138-139,242-243,493
+  s_2dace6f6fd52db::t_70f12222819862 397-401
+charts/portkey-app/docs/configuration.md
+  s_2dace6f6fd52db::t_70f12222819862 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3ba95e0923dfd266bb24722238b353dfea50bd21",
+  "prompts": {},
+  "sessions": {
+    "s_2dace6f6fd52db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5eed75c1-ab97-4326-93b9-5dd245d8851c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": null
+    }
+  }
+}
