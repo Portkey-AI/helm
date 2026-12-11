@@ -208,6 +208,7 @@ environment:
 | `environment.data.FINETUNES_AWS_ROLE_ARN` | string | `""` | AWS IAM role ARN for fine-tunes |
 | `environment.data.SERVER_MODE` | string | `""` | Server operation mode |
 | `environment.data.MCP_PORT` | string | `""` | MCP service port |
+| `environment.data.LOG_LEVEL` | string | unset | Optional log verbosity: `trace`, `debug`, `info`, `warn`, `error` or `off` (not case-sensitive). Defaults to `info` |
 
 ### Service Account
 
