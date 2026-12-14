@@ -1,0 +1,21 @@
+charts/portkey-app/templates/_helpers.tpl
+  s_2dace6f6fd52db::t_33bd6c904e8525 216-217,224-226,231-233
+charts/portkey-app/docs/secret-manager-integration.md
+  s_2dace6f6fd52db::t_33bd6c904e8525 138-139,242-243,488
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "a13e64797c1b6d9cc88655c3d8b1098e848f69d8",
+  "prompts": {},
+  "sessions": {
+    "s_2dace6f6fd52db": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5eed75c1-ab97-4326-93b9-5dd245d8851c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "sk-portkey <ssaikrishna@paloaltonetworks.com>"
+    }
+  }
+}
