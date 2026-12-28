@@ -156,7 +156,7 @@ environment:
     MCP_PORT: "8788"
     MCP_GATEWAY_BASE_URL:
     # Optional log verbosity: trace, debug, info, warn, error or off (not case-sensitive).
-    # Defaults to info when unset (error for the MCP Gateway). Uncomment to set it.
+    # Defaults to info when unset. Uncomment to set it.
     # LOG_LEVEL: warn
 
 serviceAccount:
